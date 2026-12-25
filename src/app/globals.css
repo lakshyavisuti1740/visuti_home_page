@@ -1,0 +1,177 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../styles/motion.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  /* Visuti Career Brand Tokens (from official colour palette) */
+  --color-brand-green: var(--brand-green);
+  --color-brand-charcoal: var(--brand-charcoal);
+  --color-brand-navy: var(--brand-navy);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-leaf: var(--brand-leaf);
+  --color-brand-magenta: var(--brand-magenta);
+  --color-brand-pink: var(--brand-pink);
+  --color-brand-crimson: var(--brand-crimson);
+  --color-brand-red: var(--brand-red);
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-amber: var(--brand-amber);
+  --color-brand-yellow: var(--brand-yellow);
+
+  /* Semantic Surface & Content Tokens */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Chart Tokens */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar Tokens */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Border Radius Scale */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Elevation / Shadow Scale */
+  --shadow-subtle: 0 1px 2px 0 rgb(8 118 101 / 0.05);
+  --shadow-card: 0 10px 30px -10px rgb(48 73 66 / 0.14), 0 2px 8px -2px rgb(48 73 66 / 0.08);
+  --shadow-elevated: 0 20px 50px -16px rgb(8 118 101 / 0.2), 0 6px 16px -4px rgb(21 27 76 / 0.08);
+}
+
+:root {
+  /* Official Visuti Career Colour Palette */
+  --brand-green: #087665;
+  --brand-charcoal: #304942;
+  --brand-navy: #151b4c;
+  --brand-blue: #1756ba;
+  --brand-leaf: #2b8f30;
+  --brand-magenta: #83095c;
+  --brand-pink: #f90275;
+  --brand-crimson: #be0124;
+  --brand-red: #fa020c;
+  --brand-orange: #f57101;
+  --brand-amber: #f8980e;
+  --brand-yellow: #f9d606;
+
+  /* Light Theme derived from Primary Green & Charcoal Green */
+  --background: #f6fbfa;
+  --foreground: #142622;
+  --card: #ffffff;
+  --card-foreground: #142622;
+  --popover: #ffffff;
+  --popover-foreground: #142622;
+  --primary: #087665;
+  --primary-foreground: #ffffff;
+  --secondary: #e7f3f0;
+  --secondary-foreground: #304942;
+  --muted: #ecf5f3;
+  --muted-foreground: #466159;
+  --accent: #e1f1ed;
+  --accent-foreground: #087665;
+  --destructive: #be0124;
+  --border: #d4e6e1;
+  --input: #cfe2dd;
+  --ring: #087665;
+  --chart-1: #087665;
+  --chart-2: #1756ba;
+  --chart-3: #f57101;
+  --chart-4: #f90275;
+  --chart-5: #2b8f30;
+  --radius: 0.75rem;
+  --sidebar: #f2f8f6;
+  --sidebar-foreground: #142622;
+  --sidebar-primary: #087665;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e1f1ed;
+  --sidebar-accent-foreground: #087665;
+  --sidebar-border: #d4e6e1;
+  --sidebar-ring: #087665;
+}
+
+.dark {
+  /* Dark Theme harmonized with Charcoal Green (#304942) & Primary Green (#087665) */
+  --background: #0a1412;
+  --foreground: #edf6f4;
+  --card: #10201d;
+  --card-foreground: #edf6f4;
+  --popover: #10201d;
+  --popover-foreground: #edf6f4;
+  --primary: #17b398;
+  --primary-foreground: #05201b;
+  --secondary: #182e29;
+  --secondary-foreground: #d8ebe6;
+  --muted: #152924;
+  --muted-foreground: #96b5ac;
+  --accent: #1a352f;
+  --accent-foreground: #5eead4;
+  --destructive: #f43f5e;
+  --border: rgb(212 230 225 / 14%);
+  --input: rgb(212 230 225 / 18%);
+  --ring: #17b398;
+  --chart-1: #17b398;
+  --chart-2: #4f8ef7;
+  --chart-3: #fb923c;
+  --chart-4: #fb3d96;
+  --chart-5: #4ade80;
+  --sidebar: #0e1c19;
+  --sidebar-foreground: #edf6f4;
+  --sidebar-primary: #17b398;
+  --sidebar-primary-foreground: #05201b;
+  --sidebar-accent: #1a352f;
+  --sidebar-accent-foreground: #5eead4;
+  --sidebar-border: rgb(212 230 225 / 14%);
+  --sidebar-ring: #17b398;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground selection:bg-primary selection:text-primary-foreground;
+  }
+}
